@@ -1,0 +1,113 @@
+{
+  "id": "liangdiandian-openclaw-plugin",
+  "name": "梁典典的 OpenClaw 插件",
+  "description": "一个可扩展的 OpenClaw 增强插件，当前内置语音回复策略和补充提示规则，并为后续新增能力预留模块化结构。",
+  "activation": {
+    "onStartup": true
+  },
+  "uiHints": {
+    "globalInstruction": {
+      "label": "全局补充指令",
+      "placeholder": "例如：始终使用简洁中文回复"
+    },
+    "features.voiceReply.skillTrigger": {
+      "label": "语音技能触发词",
+      "placeholder": "$feishu-tts"
+    },
+    "features.scriptCapabilities.ttsScriptPath": {
+      "label": "TTS 脚本路径",
+      "placeholder": "例如：C:\\Users\\Administrator\\.openclaw\\workspace\\scripts\\send_voice.py"
+    },
+    "features.scriptCapabilities.ttsCommandTemplate": {
+      "label": "TTS 命令模板",
+      "placeholder": "例如：python {scriptPath} \"{text}\" --receive-id {receiveId}"
+    },
+    "features.scriptCapabilities.ttsExampleCommand": {
+      "label": "TTS 示例命令",
+      "placeholder": "例如：python C:\\...\\send_voice.py \"你好\" --receive-id ou_xxx"
+    }
+  },
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "enabledProviders": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "default": ["feishu"]
+      },
+      "globalInstruction": {
+        "type": "string"
+      },
+      "features": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "voiceReply": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "enabled": {
+                "type": "boolean",
+                "default": true
+              },
+              "skillTrigger": {
+                "type": "string",
+                "default": "$feishu-tts"
+              },
+              "fallbackToText": {
+                "type": "boolean",
+                "default": true
+              }
+            }
+          },
+          "promptRules": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "enabled": {
+                "type": "boolean",
+                "default": true
+              },
+              "instructions": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "default": []
+              }
+            }
+          },
+          "scriptCapabilities": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "enabled": {
+                "type": "boolean",
+                "default": true
+              },
+              "ttsScriptPath": {
+                "type": "string"
+              },
+              "ttsCommandTemplate": {
+                "type": "string"
+              },
+              "ttsExampleCommand": {
+                "type": "string"
+              },
+              "notes": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "default": []
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
