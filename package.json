@@ -3,6 +3,15 @@
   "version": "0.1.0",
   "type": "module",
   "openclaw": {
-    "extensions": ["./src/index.js"]
+    "extensions": ["./src/index.js"],
+    "runtimeExtensions": ["./dist/index.js"],
+    "compat": {
+      "pluginApi": ">=2026.5.4",
+      "minGatewayVersion": "2026.5.4"
+    },
+    "build": {
+      "openclawVersion": "2026.5.4",
+      "pluginSdkVersion": "2026.5.4"
+    }
   }
 }
